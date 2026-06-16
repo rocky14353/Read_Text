@@ -1,0 +1,64 @@
+version: "3.9"
+
+# ─────────────────────────────────────────────────────────────────
+# AI Reading Tutor — Docker Compose
+# Runs the FastAPI backend + React frontend (via nginx) locally.
+# Models are stored in a shared volume so they persist across restarts.
+# ─────────────────────────────────────────────────────────────────
+
+services:
+  # ── Backend ────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: art_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "8000:8000"
+    volumes:
+      # Persist AI model downloads between container restarts
+      - model_cache:/app/model_cache
+      # Persist the SQLite database file
+      - sqlite_data:/app/data/db
+      # Persist uploaded files
+      - uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s  # Extra time for model loading on first run
+    networks:
+      - art_net
+
+  # ── Frontend (Nginx serving Vite build) ────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: art_frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - art_net
+
+# ── Volumes ────────────────────────────────────────────────────
+volumes:
+  model_cache:
+    driver: local
+  sqlite_data:
+    driver: local
+  uploads:
+    driver: local
+
+# ── Networks ───────────────────────────────────────────────────
+networks:
+  art_net:
+    driver: bridge

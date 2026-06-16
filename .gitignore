@@ -1,0 +1,50 @@
+# ─────────────────────────────────────────────────────────────
+# AI Reading Tutor — .gitignore
+# ─────────────────────────────────────────────────────────────
+
+# ── Secrets (NEVER commit) ───────────────────────────────────
+.env
+backend/.env
+*.env.local
+
+# ── Python ───────────────────────────────────────────────────
+backend/venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ── Node / frontend ──────────────────────────────────────────
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+node_modules/
+npm-debug.log*
+
+# ── AI models & caches (large; downloaded on first run) ──────
+backend/model_cache/
+backend/tessdata/
+model_cache/
+
+# ── Database & uploads (user data) ───────────────────────────
+backend/data/db/
+backend/uploads/
+*.db
+*.sqlite
+*.sqlite3
+
+# ── Logs ─────────────────────────────────────────────────────
+backend/logs/
+logs/
+*.log
+
+# ── OS / editor cruft ────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,20 @@
+{
+  "beginner": [
+    "apple", "ball", "cat", "dog", "egg", "fish", "goat", "hat", "ice", "jam",
+    "kite", "lamp", "moon", "nose", "owl", "pan", "queen", "rain", "sun", "tree",
+    "up", "van", "wall", "box", "yellow", "zebra", "ant", "bee", "cup", "door"
+  ],
+  "medium": [
+    "animal", "bridge", "castle", "desert", "engine", "forest", "garden", "harbor",
+    "island", "jungle", "kitchen", "ladder", "market", "nature", "orange", "palace",
+    "quarter", "rabbit", "school", "temple", "umbrella", "village", "window", "xylophone",
+    "yonder", "zeppelin", "blanket", "chapter", "diamond", "evening"
+  ],
+  "hard": [
+    "ambiguous", "beautiful", "courageous", "determined", "eloquent", "fascinating",
+    "generous", "harmonious", "imagination", "jubilant", "knowledge", "liberation",
+    "magnificent", "mysterious", "negotiate", "outstanding", "perseverance", "quintessential",
+    "resilience", "spectacular", "transformation", "unprecedented", "vocabulary", "wonderful",
+    "extraordinary", "achievement", "comprehension", "pronunciation", "adventure", "curiosity"
+  ]
+}

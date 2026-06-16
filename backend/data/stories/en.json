@@ -1,0 +1,50 @@
+{
+  "beginner": [
+    {
+      "title": "The Friendly Dog",
+      "text": "Tom has a dog. The dog is big. The dog can run. Tom and the dog play in the park. They are happy.",
+      "word_count": 20,
+      "difficulty": "beginner"
+    },
+    {
+      "title": "My Home",
+      "text": "I live in a house. My house is red. It has two rooms. My family lives here. I love my home.",
+      "word_count": 22,
+      "difficulty": "beginner"
+    },
+    {
+      "title": "The Sun and the Moon",
+      "text": "The sun shines in the day. The moon glows at night. Stars twinkle in the dark sky. They light our world.",
+      "word_count": 24,
+      "difficulty": "beginner"
+    }
+  ],
+  "medium": [
+    {
+      "title": "A Day at School",
+      "text": "Every morning, Priya walks to school with her friend Raj. They sit together in class and listen to their teacher. After school, they play in the garden and share their lunch. School is a wonderful place to learn and grow.",
+      "word_count": 44,
+      "difficulty": "medium"
+    },
+    {
+      "title": "The Mango Tree",
+      "text": "In our village, there is a big mango tree. Every summer, the tree gives sweet yellow mangoes. Children climb its branches and pick the ripe fruits. Grandmother makes mango pickle and mango juice. Everyone loves the mango tree.",
+      "word_count": 42,
+      "difficulty": "medium"
+    }
+  ],
+  "hard": [
+    {
+      "title": "The Importance of Education",
+      "text": "Education is the most powerful tool we can use to change the world. When children go to school and learn to read, write, and think critically, they unlock opportunities that can transform their lives. Reading books opens doors to knowledge, imagination, and understanding. Every child deserves the chance to learn and grow.",
+      "word_count": 55,
+      "difficulty": "hard"
+    },
+    {
+      "title": "Technology and Children",
+      "text": "Technology has transformed the way children learn today. Interactive applications, online libraries, and educational videos make learning more engaging and accessible. However, it is important to balance screen time with outdoor activities, reading physical books, and spending quality time with family and friends. A balanced approach helps children develop both intellectually and emotionally.",
+      "word_count": 57,
+      "difficulty": "hard"
+    }
+  ]
+}

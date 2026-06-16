@@ -1,0 +1,287 @@
+/* ============================================================
+   Global CSS — AI Reading Tutor
+   Child-friendly, vibrant, accessible design system
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Custom Properties ────────────────────────────────── */
+:root {
+  --gradient-main: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --gradient-success: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+  --gradient-warm: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --gradient-sky: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --gradient-sunset: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  --gradient-forest: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  
+  --shadow-child: 0 8px 32px rgba(117, 75, 162, 0.25);
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.08);
+  --radius-child: 1.5rem;
+}
+
+/* ── Base Styles ──────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #faf5ff;
+  color: #1a1a2e;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Indic Script Font Classes ────────────────────────────── */
+.font-hindi,
+.lang-hi {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.font-gujarati,
+.lang-gu {
+  font-family: 'Noto Sans Gujarati', sans-serif;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.font-telugu,
+.lang-te {
+  font-family: 'Noto Sans Telugu', sans-serif;
+  line-height: 1.9;
+  letter-spacing: 0.01em;
+}
+
+/* ── Glassmorphism Cards ──────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: var(--radius-child);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-card-dark {
+  background: rgba(26, 26, 46, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-child);
+}
+
+/* ── Child-friendly Button Variants ─────────────────────────*/
+.btn-primary {
+  @apply px-6 py-3 rounded-2xl font-bold text-white text-lg
+         transition-all duration-200 active:scale-95
+         shadow-lg hover:shadow-xl focus:outline-none focus:ring-4;
+  background: var(--gradient-main);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px rgba(117, 75, 162, 0.4);
+}
+
+.btn-success {
+  @apply px-6 py-3 rounded-2xl font-bold text-white text-lg
+         transition-all duration-200 active:scale-95
+         shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-green-300;
+  background: var(--gradient-success);
+}
+
+.btn-fun {
+  @apply px-6 py-3 rounded-2xl font-bold text-white text-lg
+         transition-all duration-200 active:scale-95
+         shadow-lg focus:outline-none focus:ring-4;
+  background: var(--gradient-sunset);
+}
+
+/* ── Word Highlight States ────────────────────────────────── */
+.word-correct {
+  @apply bg-green-100 text-green-800 rounded-md px-1 py-0.5;
+  border-bottom: 3px solid #22c55e;
+  animation: wordHighlight 0.3s ease-out;
+}
+
+.word-wrong {
+  @apply bg-red-100 text-red-800 rounded-md px-1 py-0.5;
+  border-bottom: 3px solid #ef4444;
+}
+
+.word-skipped {
+  @apply bg-yellow-100 text-yellow-800 rounded-md px-1 py-0.5;
+  border-bottom: 3px dashed #eab308;
+}
+
+.word-repeated {
+  @apply bg-orange-100 text-orange-800 rounded-md px-1 py-0.5;
+  border-bottom: 3px dotted #f97316;
+}
+
+@keyframes wordHighlight {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* ── Star Animations ─────────────────────────────────────── */
+.star-container {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.star {
+  font-size: 2.5rem;
+  transition: transform 0.3s ease;
+}
+
+.star-earned {
+  animation: starPop 0.5s ease-out forwards;
+  color: #FFD700;
+  filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+}
+
+@keyframes starPop {
+  0% { transform: scale(0) rotate(-30deg); opacity: 0; }
+  70% { transform: scale(1.4) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* ── Confetti/Celebration ─────────────────────────────────── */
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ── Progress Bar ─────────────────────────────────────────── */
+.progress-bar-track {
+  @apply w-full bg-gray-200 rounded-full overflow-hidden;
+  height: 12px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: var(--gradient-main);
+  transition: width 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ── Scrollbar Styling ──────────────────────────────────────*/
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(117, 75, 162, 0.3);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(117, 75, 162, 0.5);
+}
+
+/* ── Loading Spinner ─────────────────────────────────────── */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(117, 75, 162, 0.2);
+  border-top-color: #764ba2;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ── Recording Pulse ─────────────────────────────────────── */
+.recording-pulse {
+  animation: recordingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes recordingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+  50% { box-shadow: 0 0 0 16px rgba(239, 68, 68, 0); }
+}
+
+/* ── Micro-interactions ──────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.12);
+}
+
+.hover-scale {
+  transition: transform 0.15s ease;
+}
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* ── Background Patterns ─────────────────────────────────── */
+.bg-dots {
+  background-image: radial-gradient(rgba(117, 75, 162, 0.1) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+.bg-hero {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5576c 100%);
+}
+
+/* ── Accessibility ───────────────────────────────────────── */
+.focus-ring:focus {
+  outline: 3px solid #764ba2;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Responsive Typography ───────────────────────────────── */
+.text-display {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+}
+
+/* ── Badge Styles ────────────────────────────────────────── */
+.badge {
+  @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold;
+}
+
+.badge-level {
+  background: var(--gradient-main);
+  color: white;
+}
+
+.badge-streak {
+  background: var(--gradient-sunset);
+  color: white;
+}
+
+/* ── Audio Player ────────────────────────────────────────── */
+audio::-webkit-media-controls-panel {
+  background-color: rgba(117, 75, 162, 0.1);
+  border-radius: 12px;
+}
